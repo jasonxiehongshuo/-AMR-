@@ -28,3 +28,9 @@ p b{font-size:22px}
 footer{margin-top:20px;font-size:14px;color:#516a7b}
 #status{color:#00695e}
 @media(max-width:950px){section{grid-template-columns:1fr}main{margin:20px auto}figcaption{padding:14px}header small{display:none}dt,dd{padding:12px 0}}
+#summary{display:none}
+@media(max-width:950px),(max-height:740px){
+ #summary{display:block;flex-basis:100%;font-size:13px;line-height:1.6;color:#355369}
+ header{padding-block:9px;gap:6px}
+ button{scroll-margin-top:140px}
+}

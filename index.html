@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>协同上料 · 仿真操作站</title>
 <link rel="stylesheet" href="station.css">
-<header><b><span class="logo">◈</span> 协同上料 <small> /　操作站</small></b><strong>●　仿真模式</strong></header>
+<header><b><span class="logo">◈</span> 协同上料 <small> /　操作站</small></b><strong>●　仿真模式</strong><span id="summary"></span></header>
 <main>
 <div class="bar"><h1>工位总览</h1><div><button id="sample">载入 B 位样例</button> <button id="reset">重置场景</button></div></div>
 <section>
@@ -44,7 +44,7 @@
 <use href="#port" x="131"/><use href="#port" x="709"/>
 <path d="M230 350H610" stroke="#7995a9" stroke-width="2" stroke-dasharray="8 7"/>
 <text x="420" y="336" text-anchor="middle" fill="#acc2d3" font-size="15">AMR 转运通道</text>
-<g id="car" transform="translate(131 0)">
+<g id="car">
 <g role="img" aria-label="60 mm 方块"><path d="M-17 303L0 296L17 303V330H-17Z" fill="#ffb84d"/><path d="M0 310L17 303V330H0" fill="#d88927"/><path d="M-17 303L0 296L17 303L0 310Z" fill="#ffe0a6"/></g>
 <rect x="-46" y="330" width="92" height="8" rx="3" fill="#a1b8c9"/>
 <rect x="-57" y="338" width="114" height="37" rx="10" fill="#4fd4c6"/>
@@ -54,14 +54,15 @@
 </svg>
 </figure>
 <aside><h2>设备状态</h2>
-<dl><dt>AMR-01</dt><dd id="position">A 位已对接</dd>
+<dl><dt>AMR-01</dt><dd id="position"></dd>
 <dt>定位托盘</dt><dd>托盘有件</dd>
 <dt>输送线</dt><dd>输送线空闲</dd>
 <dt>人形机器人</dt><dd>已退出</dd>
 <dt>协作机器人</dt><dd>已退出</dd></dl>
-<p>已完成循环 <b id="count">0 轮</b></p>
+<p>已完成循环 <b id="count"></b></p>
 </aside></section>
-<footer><span role="status" id="status">初始场景 · A 位待取</span><span>本地仿真 · 无实机连接</span></footer>
+<footer><span role="status" id="status"></span><span>本地仿真 · 无实机连接</span></footer>
 </main>
 <script src="station.js"></script>
 </html>
+

@@ -13,11 +13,23 @@ async function open(t, observe) {
   await page.goto(url)
   return page
 }
+async function checkTray(page, station) {
+  const block = page.getByRole('img',{name:'60 mm 方块'})
+  const vehicle = page.getByText('AMR-01',{exact:true}).first()
+  const label = page.getByText(station,{exact:true})
+  const centers = await Promise.all([block,vehicle,label].map(async item=>{
+    const box = await item.boundingBox()
+    assert.ok(box && box.width > 0)
+    return box.x + box.width / 2
+  }))
+  assert.ok(Math.max(...centers)-Math.min(...centers)<5,'方块、车号与目标工位应上下对齐')
+}
 async function initial(page) {
   const text = await page.locator('body').innerText()
   for(const value of ['仿真模式','AMR-01','A 位已对接','托盘有件','输送线空闲','已完成循环','0 轮']) assert.ok(text.includes(value), value)
   assert.equal(text.match(/已退出/g)?.length,2)
   assert.equal(await page.getByRole('img',{name:'60 mm 方块'}).count(),1)
+  await checkTray(page,'A 上料工位')
 }
 test('离线打开显示单件待取场景',async t=>initial(await open(t)))
 test('载入样例后重置且保持仿真标识',async t=>{
@@ -25,6 +37,7 @@ test('载入样例后重置且保持仿真标识',async t=>{
   await page.getByRole('button',{name:'载入 B 位样例'}).click()
   const text=await page.locator('body').innerText()
   for(const value of ['仿真模式','AMR-01','B 位已对接','2 轮']) assert.ok(text.includes(value),value)
+  await checkTray(page,'B 装盘工位')
   await page.getByRole('button',{name:'重置场景'}).click()
   await initial(page)
   assert.ok(await page.getByText('已重置到 A 位').isVisible())
@@ -53,4 +66,15 @@ test('启动、切换和重置仅访问允许的本地资源',async t=>{
   await page.waitForLoadState('networkidle')
   assert.deepEqual(events.sort(),[url,new URL('station.css',url).href,new URL('station.js',url).href].sort())
   t.diagnostic('仅 index.html、station.css、station.js。外部请求、WebSocket、设备访问、脚本异常均为 0')
+})
+test('窄屏滚动后仍显示车号和设备摘要',async t=>{
+  const page=await open(t)
+  await page.setViewportSize({width:375,height:540})
+  await page.getByRole('button',{name:'载入 B 位样例'}).click()
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight))
+  const header=page.getByRole('banner')
+  assert.match(await header.innerText(),/AMR-01.*B 位已对接.*托盘有件.*输送线空闲.*双臂退出/)
+  const box=await header.boundingBox()
+  assert.ok(box.y===0 && box.height<180)
+  assert.equal(await page.evaluate(()=>document.body.scrollWidth),375)
 })
