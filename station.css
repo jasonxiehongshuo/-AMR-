@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;color:#182e40;background:#f1f5f8;font:16px "Microsoft YaHei",sans-serif}
+header,.bar,footer,figcaption,p{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid #dae3ea;padding:16px 5%;font-size:19px;position:sticky;top:0;z-index:2}
+.logo{font-size:27px;vertical-align:middle;color:#00887e}
+small{font-size:14px;color:#698090;font-weight:400}
+strong{font-size:14px;background:#d9f6ef;color:#00695e;padding:8px 15px;border-radius:30px}
+main{width:90%;max-width:1440px;margin:36px auto}
+.bar{margin-bottom:22px}
+h1,h2,figure,p,dl{margin:0}
+h1{font-size:28px}
+button{font:inherit;font-size:15px;background:white;color:#204054;border:1px solid #c5d3dd;border-radius:8px;padding:11px 17px;cursor:pointer}
+#reset{background:#007a71;color:white;border-color:#007a71;margin-left:6px}
+button:hover{filter:brightness(.93)}
+section{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px}
+figure,aside{border-radius:16px;overflow:hidden}
+figure{background:radial-gradient(#2a4256 1px,transparent 1px) 0 0/19px 19px,#102336;color:white;display:flex;flex-direction:column}
+figcaption{padding:22px 26px;font-weight:bold;background:#142a3e}
+figcaption small{color:#b5cad9}
+svg{width:100%;margin:auto}
+aside{background:white;padding:24px;border:1px solid #dae3ea;display:flex;flex-direction:column}
+h2{font-size:19px;margin-bottom:16px}
+dl{display:grid;grid-template-columns:1fr auto;margin-bottom:22px}
+dt,dd{margin:0;padding:19px 0;border-bottom:1px solid #e8eef3;font-size:15px}
+dd{color:#00766b;text-align:right}
+p{background:#f1f6f9;padding:16px;border-radius:10px;margin-top:auto}
+p b{font-size:22px}
+footer{margin-top:20px;font-size:14px;color:#516a7b}
+#status{color:#00695e}
+@media(max-width:950px){section{grid-template-columns:1fr}main{margin:20px auto}figcaption{padding:14px}header small{display:none}dt,dd{padding:12px 0}}
